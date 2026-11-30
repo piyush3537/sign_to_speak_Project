@@ -1,0 +1,46 @@
+:root{
+  --bg:#0b0f14; --panel:#131a22; --border:#223041; --text:#e8eef5; --sub:#8fa3b8;
+  --accent:#4fd1c5; --accent2:#7c9cff; --ok:#4fd18f;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  display:flex; flex-direction:column; align-items:center;
+}
+header{ padding:20px 16px 8px; text-align:center; max-width:900px }
+header h1{ margin:0 0 4px; font-size:1.5rem; letter-spacing:.3px }
+header p{ margin:0; color:var(--sub); font-size:.9rem }
+.layout{
+  width:100%; max-width:900px; padding:16px; display:grid; gap:16px;
+  grid-template-columns: 1fr;
+}
+@media(min-width:720px){ .layout{ grid-template-columns: 1.3fr 1fr; } }
+.panel{ background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px; }
+.cam-wrap{ position:relative; border-radius:10px; overflow:hidden; background:#000; aspect-ratio:4/3; }
+video,canvas{ position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; }
+video{ transform:scaleX(-1); }
+canvas{ transform:scaleX(-1); }
+.controls{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+button{
+  background:var(--accent2); color:#0b0f14; border:none; border-radius:8px;
+  padding:10px 16px; font-weight:600; font-size:.9rem; cursor:pointer;
+}
+button.secondary{ background:transparent; border:1px solid var(--border); color:var(--text); }
+button:disabled{ opacity:.5; cursor:not-allowed; }
+.status{ font-size:.8rem; color:var(--sub); margin-top:8px; }
+.status b{ color:var(--ok); }
+.detected{
+  font-size:2rem; font-weight:700; min-height:2.4em; display:flex; align-items:center;
+  justify-content:center; text-align:center; border-radius:10px; background:var(--bg);
+  border:1px solid var(--border); color:var(--accent);
+}
+.log{ margin-top:12px; }
+.log h3{ margin:0 0 8px; font-size:.85rem; color:var(--sub); font-weight:600; text-transform:uppercase; letter-spacing:.5px; }
+.log ul{ list-style:none; margin:0; padding:0; max-height:220px; overflow-y:auto; }
+.log li{ padding:8px 10px; border-bottom:1px solid var(--border); font-size:.9rem; display:flex; justify-content:space-between; }
+.log li span.t{ color:var(--sub); font-size:.75rem; }
+.vocab{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.chip{ background:var(--bg); border:1px solid var(--border); border-radius:999px; padding:5px 10px; font-size:.75rem; color:var(--sub); }
+footer{ color:var(--sub); font-size:.75rem; text-align:center; padding:8px 16px 24px; max-width:640px; }

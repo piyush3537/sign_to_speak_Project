@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignSpeak AI</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <h1>🤟 SignSpeak AI</h1>
+  <p>Real-time sign recognition → spoken audio, running entirely in the browser.</p>
+</header>
+
+<div class="layout">
+  <div class="panel">
+    <div class="cam-wrap">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+    </div>
+    <div class="controls">
+      <button id="startBtn">Start camera</button>
+      <button id="stopBtn" class="secondary" disabled>Stop</button>
+      <button id="muteBtn" class="secondary">🔊 Audio on</button>
+    </div>
+    <div class="status" id="status">Camera is off.</div>
+  </div>
+
+  <div class="panel">
+    <div class="detected" id="detected">—</div>
+    <div class="vocab" id="vocab"></div>
+    <div class="log">
+      <h3>Recognition log</h3>
+      <ul id="logList"></ul>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Recognizes a demo vocabulary of hand signs (numbers, common gestures, a few
+  static letters) using MediaPipe Hands landmark geometry — a rule-based
+  classifier, not a trained ML model or full ASL. See README.md for scope
+  and how to extend it.
+</footer>
+
+<!-- Third-party hand tracking library -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+<!-- App entry point (ES module — pulls in the rest of src/) -->
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
